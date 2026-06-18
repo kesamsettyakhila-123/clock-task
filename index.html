@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Date</title>
+    <style>
+        h1 {
+            width: 300px;
+            height: 150px;
+            background-color:lightblue;
+            padding: 20px;
+            border: 5px solid blue;
+            margin: 30px;
+            text-align: center;
+            line-height: 150px;
+        }
+    </style>
+</head>
+
+<body bgcolor="#FFD2D2">
+    <h1 id="clock"></h1>
+
+    <script>
+        function myclock() {
+            let now = new Date();
+            let h = now.getHours();
+            let m = now.getMinutes();
+            let s = now.getSeconds();
+            let mer = "AM";
+
+            if (h >= 12) {
+                mer = "PM";
+            }
+
+            if (h > 12) {
+                h = h - 12;
+            }
+
+            if (h == 0) {
+                h = 12;
+            }
+
+            if (h < 10) h = "0" + h;
+            if (m < 10) m = "0" + m;
+            if (s < 10) s = "0" + s;
+
+            document.getElementById("clock").innerHTML =
+                h + ":" + m + ":" + s + " " + mer;
+        }
+
+        myclock(); // Display immediately
+        setInterval(myclock, 1000);
+    </script>
+</body>
+</html>
